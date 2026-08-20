@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clínica Veterinaria Dr. Victor Hugo Fajardo V</title>
+<meta name="description" content="Clínica veterinaria en Santander de Quilichao, Cauca. Ecografía, rayos X digital, laboratorio propio con inteligencia artificial, fisioterapia y cirugía especializada. Agenda tu cita.">
+<link rel="icon" href="logo.png">
+<style>
+  @font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/InstrumentSerif-400.woff2') format('woff2')}
+  @font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/IBMPlexSans-400.woff2') format('woff2')}
+  @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/IBMPlexMono-400.woff2') format('woff2')}
+
+  :root{
+    --ink:#0b1f2e;
+    --navy:#14405d;
+    --navy-hi:#1d5a80;
+    --ground:#eff4f7;
+    --surface:#ffffff;
+    --rule:#d3dfe6;
+    --muted:#5b7285;
+    --signal:#00a878;
+
+    --display:'Instrument Serif',Georgia,serif;
+    --body:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,'Cascadia Mono',Consolas,monospace;
+
+    --gut:clamp(20px,5vw,64px);
+    --max:1140px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ground);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .shell{max-width:var(--max);margin:0 auto;padding-inline:var(--gut)}
+
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+
+  /* etiqueta mono: se usa en eyebrows, encabezados de seccion y labels */
+  .tag{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+
+  /* ---------------- Cabecera ---------------- */
+  .top{
+    position:sticky;top:0;z-index:60;
+    background:color-mix(in srgb,var(--ground) 88%,transparent);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--rule);
+  }
+  .top-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+  .top-logo{display:block;line-height:0}
+  .top-logo img{height:46px;width:auto;display:block}
+  .top-nav{display:flex;align-items:center;gap:28px}
+  .top-nav .tag{text-decoration:none;transition:color .15s}
+  .top-nav .tag:hover{color:var(--ink)}
+
+  .act{
+    display:inline-block;
+    background:var(--navy);color:#fff;
+    font-family:var(--mono);font-size:12px;
+    letter-spacing:.12em;text-transform:uppercase;
+    padding:13px 22px;border:1px solid var(--navy);border-radius:2px;
+    text-decoration:none;cursor:pointer;
+    transition:background .16s,border-color .16s;
+  }
+  .act:hover{background:var(--navy-hi);border-color:var(--navy-hi)}
+  .act-quiet{
+    background:transparent;color:var(--navy);
+    border-color:var(--rule);
+  }
+  .act-quiet:hover{background:transparent;border-color:var(--navy)}
+
+  /* ---------------- Hero ---------------- */
+  .hero{padding-top:clamp(56px,9vw,104px)}
+  .hero-eyebrow{display:block;margin-bottom:26px}
+  .hero h1{
+    font-family:var(--display);font-weight:400;
+    font-size:clamp(2.7rem,7.2vw,5.4rem);
+    line-height:.98;letter-spacing:-.02em;
+    max-width:15ch;text-wrap:balance;
+    margin-bottom:26px;
+  }
+  .hero-lede{
+    font-size:clamp(1.05rem,2vw,1.28rem);
+    color:var(--muted);max-width:52ch;margin-bottom:38px;
+  }
+  .hero-acts{display:flex;gap:12px;flex-wrap:wrap}
+
+  /* ---------------- Firma: trazo ECG ---------------- */
+  .trace{
+    margin-top:clamp(52px,8vw,88px);
+    border-top:1px solid var(--rule);
+    border-bottom:1px solid var(--rule);
+    padding-block:6px;
+    overflow:hidden;
+  }
+  .trace svg{display:block;width:100%;height:78px}
+  .trace path{
+    fill:none;stroke:var(--signal);stroke-width:1.6;
+    stroke-linecap:round;stroke-linejoin:round;
+    vector-effect:non-scaling-stroke;
+    stroke-dasharray:1;stroke-dashoffset:1;
+    animation:draw 2.4s cubic-bezier(.22,.61,.36,1) .25s forwards;
+  }
+  @keyframes draw{to{stroke-dashoffset:0}}
+
+  /* ---------------- Capacidades (tabla) ---------------- */
+  .caps{padding-block:clamp(64px,10vw,120px)}
+  .caps-head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    gap:20px;flex-wrap:wrap;margin-bottom:8px;
+  }
+  .caps-head h2{
+    font-family:var(--display);font-weight:400;
+    font-size:clamp(1.9rem,4vw,2.9rem);letter-spacing:-.01em;
+  }
+
+  .cap{
+    display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(20px,5vw,72px);
+    padding-block:34px;
+    border-top:1px solid var(--rule);
+    position:relative;
+  }
+  .cap::before{
+    content:"";position:absolute;left:0;top:-1px;
+    width:0;height:1px;background:var(--navy);
+    transition:width .4s cubic-bezier(.22,.61,.36,1);
+  }
+  .cap:hover::before{width:100%}
+  .cap:last-child{border-bottom:1px solid var(--rule)}
+
+  .cap h3{
+    font-family:var(--display);font-weight:400;
+    font-size:clamp(1.5rem,2.8vw,2rem);
+    line-height:1.1;letter-spacing:-.01em;margin-bottom:10px;
+  }
+  .cap p{color:var(--muted);font-size:16px;max-width:38ch}
+  .cap ul{list-style:none;display:grid;gap:0;align-content:start}
+  .cap li{
+    font-family:var(--mono);font-size:12.5px;
+    letter-spacing:.06em;text-transform:uppercase;
+    padding-block:9px;
+    border-bottom:1px dotted var(--rule);
+  }
+  .cap li:first-child{padding-top:4px}
+  .cap li:last-child{border-bottom:0}
+
+  /* ---------------- Agendar ---------------- */
+  .book{
+    background:var(--surface);
+    border-top:1px solid var(--rule);
+    border-bottom:1px solid var(--rule);
+    padding-block:clamp(60px,9vw,104px);
+  }
+  .book-in{display:grid;grid-template-columns:.85fr 1fr;gap:clamp(36px,7vw,88px);align-items:start}
+  .book h2{
+    font-family:var(--display);font-weight:400;
+    font-size:clamp(1.9rem,4vw,2.9rem);letter-spacing:-.01em;
+    margin-bottom:14px;
+  }
+  .book-lede{color:var(--muted);margin-bottom:36px;max-width:40ch}
+
+  .facts{display:grid;gap:0}
+  .fact{padding-block:16px;border-top:1px solid var(--rule)}
+  .fact:last-child{border-bottom:1px solid var(--rule)}
+  .fact .tag{display:block;margin-bottom:5px}
+  .fact-val{font-size:16px;line-height:1.45}
+  .fact-val a{text-decoration:none;border-bottom:1px solid var(--rule);transition:border-color .15s}
+  .fact-val a:hover{border-color:var(--navy)}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+  .fld{padding-top:20px}
+  .fld label{display:block;margin-bottom:7px}
+  .fld input,.fld select,.fld textarea{
+    width:100%;
+    font-family:var(--body);font-size:16px;color:var(--ink);
+    background:transparent;
+    border:0;border-bottom:1px solid var(--rule);
+    border-radius:0;
+    padding:8px 0;
+    transition:border-color .16s;
+  }
+  .fld select{cursor:pointer}
+  .fld textarea{resize:vertical;min-height:62px}
+  .fld input:hover,.fld select:hover,.fld textarea:hover{border-bottom-color:var(--muted)}
+  .fld input:focus,.fld select:focus,.fld textarea:focus{
+    outline:none;border-bottom-color:var(--navy);border-bottom-width:2px;padding-bottom:7px;
+  }
+  .fld input::placeholder,.fld textarea::placeholder{color:#9fb2bf}
+
+  .send{width:100%;margin-top:34px;padding:16px;font-size:13px}
+  .send-note{color:var(--muted);font-size:13.5px;margin-top:14px;line-height:1.5}
+
+  /* ---------------- Pie ---------------- */
+  .foot{padding-block:clamp(48px,7vw,76px)}
+  .foot-in{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap}
+  .foot img{height:64px;width:auto;display:block;margin-bottom:14px}
+  .foot-addr{font-size:14.5px;color:var(--muted);line-height:1.5}
+  .foot-links{display:flex;gap:22px;flex-wrap:wrap}
+  .foot-links a{text-decoration:none;transition:color .15s}
+  .foot-links a:hover{color:var(--ink)}
+  .foot-base{
+    margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);
+  }
+
+  /* ---------------- Adaptable ---------------- */
+  @media (max-width:880px){
+    .cap{grid-template-columns:1fr;gap:20px}
+    .book-in{grid-template-columns:1fr}
+    .top-nav .tag{display:none}
+    .trace svg{height:62px}
+  }
+  @media (max-width:560px){
+    body{font-size:16px}
+    .top-in{height:66px}
+    .top-logo img{height:38px}
+    .grid2{grid-template-columns:1fr;gap:0}
+    .hero-acts .act{flex:1 1 100%;text-align:center}
+    .foot-in{flex-direction:column;align-items:flex-start}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .trace path{animation:none;stroke-dashoffset:0}
+    .cap::before{transition:none}
+    *{transition-duration:.01ms!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="shell top-in">
+    <a href="#" class="top-logo"><img src="logo.png" alt="Clínica Veterinaria Dr. Victor Hugo Fajardo V"></a>
+    <nav class="top-nav">
+      <a href="#capacidades" class="tag">Capacidades</a>
+      <a href="#agendar" class="tag">Dónde estamos</a>
+      <a href="#agendar" class="act">Agendar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero shell">
+    <span class="tag hero-eyebrow">Santander de Quilichao · Cauca</span>
+    <h1>El diagnóstico no debería ser una suposición.</h1>
+    <p class="hero-lede">Ecografía, rayos X digital y laboratorio propio en el mismo lugar donde opera el especialista. Sin mandar la muestra a otra ciudad, sin esperar una semana.</p>
+    <div class="hero-acts">
+      <a href="#agendar" class="act">Agendar una cita</a>
+      <a href="#capacidades" class="act act-quiet">Ver qué podemos hacer</a>
+    </div>
+  </section>
+
+  <div class="trace" aria-hidden="true">
+    <svg viewBox="0 0 1200 80" preserveAspectRatio="none" role="presentation">
+      <path pathLength="1" d="M0,40 L55,40 Q75,28 95,40 L135,40 L145,46 L153,6 L161,62 L169,40 L210,40 Q240,20 270,40 L300,40 L355,40 Q375,28 395,40 L435,40 L445,46 L453,6 L461,62 L469,40 L510,40 Q540,20 570,40 L600,40 L655,40 Q675,28 695,40 L735,40 L745,46 L753,6 L761,62 L769,40 L810,40 Q840,20 870,40 L900,40 L955,40 Q975,28 995,40 L1035,40 L1045,46 L1053,6 L1061,62 L1069,40 L1110,40 Q1140,20 1170,40 L1200,40"/>
+    </svg>
+  </div>
+
+  <section class="caps shell" id="capacidades">
+    <div class="caps-head">
+      <h2>Lo que hay en la clínica</h2>
+      <span class="tag">Capacidades</span>
+    </div>
+
+    <article class="cap">
+      <div>
+        <h3>Imágenes diagnósticas</h3>
+        <p>Ver el interior sin abrir. El equipo está en el consultorio, así que la imagen se toma y se lee en la misma visita.</p>
+      </div>
+      <ul>
+        <li>Ecografía</li>
+        <li>Rayos X digital</li>
+      </ul>
+    </article>
+
+    <article class="cap">
+      <div>
+        <h3>Laboratorio propio</h3>
+        <p>Con inteligencia artificial integrada al análisis. La muestra no sale de la clínica y los resultados salen el mismo día.</p>
+      </div>
+      <ul>
+        <li>Hematología</li>
+        <li>Química sanguínea</li>
+        <li>Coprológico</li>
+        <li>Examen de orina</li>
+        <li>Citología</li>
+        <li>PCR — moquillo, parvovirus, inmunodeficiencia felina</li>
+      </ul>
+    </article>
+
+    <article class="cap">
+      <div>
+        <h3>Cirugía</h3>
+        <p>Procedimientos de alta complejidad, con el mismo equipo que hizo el diagnóstico y que hará la rehabilitación.</p>
+      </div>
+      <ul>
+        <li>Ortopédica — todo tipo</li>
+        <li>Columna</li>
+        <li>Tejidos blandos</li>
+      </ul>
+    </article>
+
+    <article class="cap">
+      <div>
+        <h3>Fisioterapia y rehabilitación</h3>
+        <p>Lo que viene después de una cirugía, y lo que a veces permite evitarla.</p>
+      </div>
+      <ul>
+        <li>Laserterapia</li>
+        <li>Cama magnética</li>
+        <li>Terapia de ondas de choque</li>
+      </ul>
+    </article>
+
+    <article class="cap">
+      <div>
+        <h3>Consulta y prevención</h3>
+        <p>La atención de siempre para perros y gatos, con todo lo anterior disponible si hace falta.</p>
+      </div>
+      <ul>
+        <li>Consulta general</li>
+        <li>Vacunación</li>
+        <li>Desparasitación</li>
+        <li>Control y seguimiento</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="book" id="agendar">
+    <div class="shell book-in">
+
+      <div>
+        <h2>Agenda tu cita</h2>
+        <p class="book-lede">Cuéntanos qué pasa y confirmamos el horario el mismo día.</p>
+        <div class="facts">
+          <div class="fact">
+            <span class="tag">Dónde</span>
+            <div class="fact-val">Calle 2 #11-36B, Barrio Alfonso López<br>Santander de Quilichao, Cauca</div>
+          </div>
+          <div class="fact">
+            <span class="tag">Cuándo</span>
+            <div class="fact-val">Lunes a sábado, 7:00 a.m. – 5:00 p.m.</div>
+          </div>
+          <div class="fact">
+            <span class="tag">Teléfono y WhatsApp</span>
+            <div class="fact-val"><a href="tel:+573187933404">+57 318 793 3404</a></div>
+          </div>
+        </div>
+      </div>
+
+      <form id="cita" novalidate>
+        <div class="grid2">
+          <div class="fld">
+            <label class="tag" for="nombre">Tu nombre</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Nombre y apellido" required>
+          </div>
+          <div class="fld">
+            <label class="tag" for="telefono">Tu teléfono</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="300 000 0000" required>
+          </div>
+          <div class="fld">
+            <label class="tag" for="mascota">Nombre de la mascota</label>
+            <input type="text" id="mascota" name="mascota" placeholder="Luna" required>
+          </div>
+          <div class="fld">
+            <label class="tag" for="motivo">Motivo</label>
+            <select id="motivo" name="motivo" required>
+              <option>Consulta general</option>
+              <option>Vacunación o desparasitación</option>
+              <option>Ecografía o rayos X</option>
+              <option>Exámenes de laboratorio</option>
+              <option>Fisioterapia y rehabilitación</option>
+              <option>Valoración quirúrgica</option>
+              <option>Urgencia</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="fld">
+            <label class="tag" for="fecha">Día que prefieres</label>
+            <input type="date" id="fecha" name="fecha" required>
+          </div>
+          <div class="fld">
+            <label class="tag" for="hora">Hora que prefieres</label>
+            <select id="hora" name="hora" required>
+              <option>7:00 a.m.</option><option>8:00 a.m.</option><option>9:00 a.m.</option>
+              <option>10:00 a.m.</option><option>11:00 a.m.</option><option>12:00 m.</option>
+              <option>1:00 p.m.</option><option>2:00 p.m.</option><option>3:00 p.m.</option>
+              <option>4:00 p.m.</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="fld">
+          <label class="tag" for="mensaje">Qué le pasa a tu mascota</label>
+          <textarea id="mensaje" name="mensaje" placeholder="Síntomas, desde cuándo, edad, tratamientos previos…"></textarea>
+        </div>
+
+        <button type="submit" class="act send">Enviar por WhatsApp</button>
+        <p class="send-note">Se abre WhatsApp con tus datos ya escritos. Solo tienes que darle enviar.</p>
+      </form>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot shell">
+  <div class="foot-in">
+    <div>
+      <img src="logo.png" alt="Clínica Veterinaria Dr. Victor Hugo Fajardo V">
+      <div class="foot-addr">Calle 2 #11-36B, Barrio Alfonso López<br>Santander de Quilichao, Cauca</div>
+    </div>
+    <nav class="foot-links">
+      <a href="#capacidades" class="tag">Capacidades</a>
+      <a href="#agendar" class="tag">Agendar</a>
+      <a href="tel:+573187933404" class="tag">Llamar</a>
+      <a href="https://wa.me/573187933404" target="_blank" rel="noopener" class="tag">WhatsApp</a>
+    </nav>
+  </div>
+  <div class="foot-base">
+    <span class="tag">© <span id="anio"></span> Clínica Veterinaria Dr. Victor Hugo Fajardo V</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('anio').textContent = new Date().getFullYear();
+  document.getElementById('fecha').min = new Date().toISOString().split('T')[0];
+
+  var WHATSAPP = '573187933404';
+
+  document.getElementById('cita').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!this.checkValidity()) { this.reportValidity(); return; }
+
+    var d = Object.fromEntries(new FormData(this).entries());
+    var texto =
+      'Hola, quiero agendar una cita.\n\n' +
+      'Nombre: ' + d.nombre + '\n' +
+      'Teléfono: ' + d.telefono + '\n' +
+      'Mascota: ' + d.mascota + '\n' +
+      'Motivo: ' + d.motivo + '\n' +
+      'Prefiero: ' + d.fecha + ' a las ' + d.hora +
+      (d.mensaje ? '\n\nQué le pasa: ' + d.mensaje : '');
+
+    window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texto), '_blank');
+  });
+</script>
+
+</body>
+</html>
